@@ -1,0 +1,49 @@
+name: Customer Support Triage Pro Environment
+description: >
+  A production-grade multi-step customer support triage simulation that evaluates
+  classification, priority assignment, department routing, and response generation
+  using deterministic stage-wise grading and an OpenAI-compatible baseline inference flow.
+version: "1.0.0"
+entry_point: environment:CustomerSupportTriageProEnvironment
+observation_space:
+  type: object
+  properties:
+    ticket_text:
+      type: string
+    customer_tier:
+      type: string
+    previous_interactions:
+      type: integer
+    current_stage:
+      type: integer
+      minimum: 0
+      maximum: 4
+    history:
+      type: array
+      items:
+        type: object
+action_space:
+  type: object
+  properties:
+    category:
+      type: string
+    priority:
+      type: string
+    department:
+      type: string
+    response:
+      type: string
+reward_space:
+  type: object
+  properties:
+    score:
+      type: number
+      minimum: -0.2
+      maximum: 1.0
+    feedback:
+      type: string
+tags:
+  - openenv
+  - customer-support
+  - triage
+  - hackathon
