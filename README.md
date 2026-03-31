@@ -205,7 +205,8 @@ docker run --rm \
 This repo is ready for Docker-based deployment:
 
 - Base image: `python:3.10-slim`
-- Entrypoint: `python inference.py`
+- Space server entrypoint: `uvicorn app:app --host 0.0.0.0 --port 7860`
+- Baseline runner: `python inference.py`
 - `openenv` tag is present in `openenv.yaml`
 - Designed to run within the stated `2 vCPU / 8 GB RAM` constraint
 
@@ -214,6 +215,15 @@ For Spaces secrets, configure:
 - `API_BASE_URL`
 - `MODEL_NAME`
 - `HF_TOKEN`
+
+Exposed API routes:
+
+- `GET /`
+- `GET /health`
+- `POST /reset`
+- `GET /state`
+- `POST /state`
+- `POST /step`
 
 ## Example Output
 
